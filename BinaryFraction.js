@@ -32,13 +32,11 @@ class BinFrac {
         return Number(this.num) * 2 ** this.exp
     }
     toBin() {
-        let n = this.num
-        let e = this.exp
-        if (e >= 0) {
-            return n.toString(2) + "0".repeat(e)
+        if (this.exp >= 0) {
+            return this.num.toString(2) + "0".repeat(this.exp)
         }
-        const shift = -e
-        const bin = n.toString(2).padStart(shift + 1, "0")
+        const shift = -this.exp
+        const bin = this.num.toString(2).padStart(shift + 1, "0")
         const point = bin.length - shift
         return bin.slice(0, point) + "." + bin.slice(point)
     }

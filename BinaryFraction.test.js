@@ -111,8 +111,8 @@ function test1() {
 
 function test1() {
     const bf1 = BinFrac.fromBin('1.00')
-    // const bf2 = BinFrac.fromBin('1')
-    const bf2 = BinFrac.fromBin('11')
+    const bf2 = BinFrac.fromBin('1')
+    // const bf2 = BinFrac.fromBin('11')
     console.log(bf1.compare(bf2))
 }
 

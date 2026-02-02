@@ -27,11 +27,71 @@ function test1() {
     console.log(Number.isInteger(5.5))
 }
 
-function test() {
+function test1() {
     console.log(Number.MIN_VALUE)
     console.log(Number.MIN_VALUE / 2)
     console.log(Number.MIN_VALUE * 2)
     console.log(Number.MIN_VALUE * 4)
+}
+
+/*
+Subnormals that underflow to zero when multiplying by 2.
+Do they even exist?
+*/
+function test() {
+    let value = Number.MIN_VALUE;
+    let iterations = 0;
+    console.log(iterations, value)
+    while (value < 1) {
+        value *= 2;
+        iterations++;
+        console.log(iterations, value)
+    }
+    console.log('done')
+}
+
+function test1() {
+    let num = 0.00390625
+    for (let i = 0; i < 8; i++) {
+        num *= 2
+    }
+    console.log(num)
+}
+
+function test() {
+    function checkNum(num) {
+        for (let i = 0; i < 8; i++) {
+            num *= 2
+        }
+        console.log(num)
+        return (num & 1) === 1
+    }
+    console.log(checkNum(0.02734375)) // true
+    console.log(checkNum(0.0234375)) // false
+}
+
+/*
+Is repeated multiplication equivalent to exponentiation?
+(doesn't seem so)
+*/
+function test1() {
+    function repeatedMultiplication(num, upperBound) {
+        for (let i = 0; i < upperBound; i++) {
+            num *= 2
+        }
+        return num
+    }
+    // console.log(1 * (2 ** 10))
+    // console.log(repeatedMultiplication(1, 10))
+    
+    // console.log(Number.MIN_VALUE * (2 ** 1023))
+    // console.log(repeatedMultiplication(Number.MIN_VALUE, 1023))
+    
+    // console.log(Number.MIN_VALUE * (2 ** 1074))
+    // console.log(repeatedMultiplication(Number.MIN_VALUE, 1074))
+
+    console.log(Number.MIN_VALUE * (2 ** 1023))
+    console.log(Number.MIN_VALUE * (2 ** 1024))
 }
 
 test()

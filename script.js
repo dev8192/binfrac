@@ -17,9 +17,6 @@
   0.00390625     2 ** -8
 255.99609375
 
-
-
-
 */
 
 const widget = document.querySelector('.widget')
@@ -28,6 +25,13 @@ const intPart = widget.querySelector('.int_part').children
 const fracPart = widget.querySelector('.frac_part').children
 const leftCol = widget.querySelector('.col_left')
 const rightCol = widget.querySelector('.col_right')
+
+// not fully implemented
+const flipBitsButton = widget.querySelector('.flip_bits')
+flipBitsButton.onclick = () => {
+    let bf = new BinFrac(Number(decNumberInput.value))
+    console.log(bf.toDec())
+}
 
 function updateShiftButtons() {
     shiftLeftButton.disabled = intPart[0].textContent === '1'
@@ -107,7 +111,6 @@ decNumberInput.oninput = () => {
     let bf = new BinFrac(Number(decNumberInput.value))
     updateBinNumber(bf.toBin())
     updateWidget(decNumberInput.value)
-    decNumberInput.setCustomValidity('')
 }
 
 function doLeftShift() {
@@ -119,12 +122,18 @@ function doLeftShift() {
     updateBinNumber(bf.toBin())
     const dec = bf.toDec()
     decNumberInput.value = dec
-    decNumberInput.setCustomValidity('')
     updateWidget(dec)
 }
 
+function checkNum(num) {
+    for (let i = 0; i < 8; i++) {
+        num *= 2
+    }
+    return (num & 1) === 1
+}
+
 function doRightShift() {
-    if (Number(decNumberInput.value) <= 0.00390625) {
+    if (checkNum(Number(decNumberInput.value))) {
         return
     }
     let bf = createBinFrac()
@@ -132,7 +141,6 @@ function doRightShift() {
     updateBinNumber(bf.toBin())
     const dec = bf.toDec()
     decNumberInput.value = dec
-    decNumberInput.setCustomValidity('')
     updateWidget(dec)
 }
 
@@ -156,7 +164,6 @@ allOnesButton.onclick = () => {
     updateBinNumber(bf.toBin())
     const dec = bf.toDec()
     decNumberInput.value = dec
-    decNumberInput.setCustomValidity('')
     updateWidget(dec)
 }
 const allZerosButton = widget.querySelector('.all_zeros')
@@ -201,7 +208,6 @@ for(const elem of bits) {
         updateBinNumber(bf.toBin())
         const dec = bf.toDec()
         decNumberInput.value = dec
-        decNumberInput.setCustomValidity('')
         updateWidget(dec)
     }
 }
